@@ -82,7 +82,7 @@ Route::middleware('admin')
 /*
  * API routes
  */
-Route::middleware(['api', 'auth:api'])->prefix('api')->group(function (Router $router): void {
+Route::middleware(['web', 'api', 'auth'])->prefix('api')->group(function (Router $router): void {
     $router->get('events', [ApiController::class, 'index'])->middleware('can:read events');
     $router->patch('events/{event}', [ApiController::class, 'updatePartial'])->middleware('can:update events');
     $router->post('events/{event}/duplicate', [ApiController::class, 'duplicate'])->middleware('can:create events');

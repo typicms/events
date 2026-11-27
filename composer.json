@@ -24,6 +24,9 @@
             "providers": [
                 "TypiCMS\\Modules\\Events\\Providers\\ModuleServiceProvider"
             ]
+        },
+        "branch-alias": {
+            "dev-main": "18.x-dev"
         }
     }
 }
