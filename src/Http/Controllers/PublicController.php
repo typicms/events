@@ -34,7 +34,7 @@ final class PublicController extends BasePublicController
             ->where('end_date', '>=', date('Y-m-d'))
             ->paginate(config()->integer('typicms.modules.events.per_page'));
 
-        return view('public::events.index', ['models' => $models]);
+        return view('public.events.index', ['models' => $models]);
     }
 
     public function past(): View
@@ -46,7 +46,7 @@ final class PublicController extends BasePublicController
             ->where('end_date', '<', date('Y-m-d'))
             ->paginate(config()->integer('typicms.modules.events.per_page'));
 
-        return view('public::events.past', ['models' => $models]);
+        return view('public.events.past', ['models' => $models]);
     }
 
     public function show(string $slug): View
@@ -61,7 +61,7 @@ final class PublicController extends BasePublicController
             ->whereSlugIs($slug)
             ->firstOrFail();
 
-        return view('public::events.show', ['model' => $model]);
+        return view('public.events.show', ['model' => $model]);
     }
 
     #[NoCache]
@@ -73,7 +73,7 @@ final class PublicController extends BasePublicController
             ->firstOrFail();
         abort_if(! $event->registration_form || $event->end_date < date('Y-m-d'), 404);
 
-        return view('public::events.registration', ['event' => $event]);
+        return view('public.events.registration', ['event' => $event]);
     }
 
     public function register(string $slug, RegistrationFormRequest $request): RedirectResponse
@@ -114,7 +114,7 @@ final class PublicController extends BasePublicController
             ->whereSlugIs($slug)
             ->firstOrFail();
         if (session('success')) {
-            return view('public::events.registered', ['event' => $event]);
+            return view('public.events.registered', ['event' => $event]);
         }
 
         return redirect(url('/'));

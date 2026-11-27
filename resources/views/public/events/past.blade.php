@@ -10,7 +10,7 @@
 
     <div class="page-body">
         <div class="page-body-container">
-            @includeWhen($models->count() > 0, 'public::events._list', ['items' => $models])
+            @includeWhen($models->count() > 0, 'public.events._list', ['items' => $models])
 
             {!! $models->appends(Request::except('page'))->links() !!}
 
