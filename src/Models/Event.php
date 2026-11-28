@@ -113,7 +113,9 @@ class Event extends Model
     {
         $locale ??= app()->getLocale();
 
-        return ModuleUrl::item('events', $this->translate('slug', $locale), $locale);
+        $slug = $this->translate('slug', $locale);
+
+        return ModuleUrl::item('events', is_string($slug) ? $slug : null, $locale);
     }
 
     public function previewUrl(?string $locale = null): ?string
