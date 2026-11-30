@@ -56,6 +56,7 @@ class Calendar
         if ($model->address !== null) {
             $iEvent->setLocation(new Location($model->address, $model->venue));
         }
+
         // add it to the calendar
         $this->iCalendar->addEvent($iEvent);
         $this->iCalendar->addTimeZone(new TimeZone(config()->string('app.timezone')));
