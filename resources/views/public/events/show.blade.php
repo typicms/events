@@ -68,7 +68,7 @@
             ]"
             />
             @if ($model->summary)
-                <p class="event-summary">{!! nl2br($model->summary) !!}</p>
+                <p class="event-summary">{{ $model->summary }}</p>
             @endif
 
             <x-core::share-links :$model />
