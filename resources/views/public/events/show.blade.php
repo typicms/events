@@ -20,7 +20,7 @@
                 </a>
                 <div class="event-location">
                     <span class="event-venue">{{ $model->venue }}</span>
-                    <div class="event-address">{!! nl2br($model->address) !!}</div>
+                    <div class="event-address">{!! nl2br(e($model->address)) !!}</div>
                 </div>
                 @if ($model->website)
                     <div class="event-url">
@@ -67,7 +67,7 @@
             ]"
             />
             @if ($model->summary)
-                <p class="event-summary">{!! nl2br($model->summary) !!}</p>
+                <p class="event-summary">{!! nl2br(e($model->summary)) !!}</p>
             @endif
 
             <x-core::share-links :$model />
