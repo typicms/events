@@ -16,10 +16,10 @@
             <div class="event-list-item-title">{{ $event->title }}</div>
             <div class="event-list-item-location">
                 <span class="event-list-item-venue">{{ $event->venue }}</span>
-                <div class="event-list-item-address">{!! nl2br($event->address) !!}</div>
+                <div class="event-list-item-address">{!! nl2br(e($event->address)) !!}</div>
             </div>
             @if ($event->summary)
-                <div class="event-list-item-summary">{{ $event->summary }}</div>
+                <div class="event-list-item-summary">{!! nl2br(e($event->summary)) !!}</div>
             @endif
 
             @if ($event->website)

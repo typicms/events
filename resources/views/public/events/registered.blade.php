@@ -24,7 +24,7 @@
                 </div>
                 <div class="event-location">
                     <span class="event-venue">{{ $event->venue }}</span>
-                    <div class="event-address">{!! nl2br($event->address) !!}</div>
+                    <div class="event-address">{!! nl2br(e($event->address)) !!}</div>
                 </div>
             </div>
         </header>
