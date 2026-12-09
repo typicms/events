@@ -28,10 +28,10 @@ class FilterRegistrations implements Filter
             foreach ($columns as $column) {
                 if ($column === 'event_name') {
                     $query->orWhereHas('event', function (QueryBuilder $query) use ($value): void {
-                        $query->where('title', 'like', '%'.$value.'%');
+                        $query->whereLike('title', "%{$value}%");
                     });
                 } else {
-                    $query->orWhere($column, 'like', '%'.$value.'%');
+                    $query->orWhereLike($column, "%{$value}%");
                 }
             }
         });
