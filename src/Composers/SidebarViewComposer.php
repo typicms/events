@@ -14,7 +14,8 @@ class SidebarViewComposer
 {
     public function compose(View $view): void
     {
-        $sidebar = $view->offsetGet('sidebar');
+        // Safely retrieve sidebar from view data.
+        $sidebar = $view->getData()['sidebar'] ?? null;
 
         if (! $sidebar instanceof SidebarManager) {
             return;
