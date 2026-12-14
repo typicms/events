@@ -19,7 +19,6 @@
                 name="checkbox"
                 v-if="$can('update events')||$can('delete events')"
             ></item-list-column-header>
-            <item-list-column-header name="edit" v-if="$can('update events')"></item-list-column-header>
             <item-list-column-header name="registrations" v-if="$can('read registrations')"></item-list-column-header>
             <item-list-column-header
                 name="status_translated"
@@ -50,9 +49,6 @@
                     :loading="loading"
                 ></item-list-checkbox>
             </td>
-            <td v-if="$can('update events')">
-                <item-list-edit-button :url="'/admin/events/' + model.id + '/edit'"></item-list-edit-button>
-            </td>
             <td v-if="$can('read registrations')">
                 <a
                     class="btn-xs btn-solid theme-secondary text-nowrap"
@@ -69,7 +65,13 @@
             <td>
                 <small class="text-nowrap">@{{ formatDateRange(model.start_date, model.end_date) }}</small>
             </td>
-            <td>@{{ model.title_translated }}</td>
+            <td>
+                <item-list-edit-link
+                    :url="'/admin/events/' + model.id + '/edit'"
+                    :enabled="$can('update events')"
+                    :label="model.title_translated"
+                ></item-list-edit-link>
+            </td>
         </template>
     </item-list>
 </x-core::layouts.admin>

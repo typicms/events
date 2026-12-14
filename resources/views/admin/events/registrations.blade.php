@@ -17,7 +17,6 @@
 
         <template #columns="{ sortArray }">
             <item-list-column-header name="checkbox"></item-list-column-header>
-            <item-list-column-header name="edit"></item-list-column-header>
             <item-list-column-header
                 name="created_at"
                 sortable
@@ -70,15 +69,24 @@
                     :loading="loading"
                 ></item-list-checkbox>
             </td>
-            <td v-if="$can('update registrations')">
-                <item-list-edit-button :url="'/admin/events/' + model.event_id + '/registrations/' + model.id + '/edit'"></item-list-edit-button>
-            </td>
             <td>
                 <small class="fg-secondary text-norap">@{{ formatDateTime(model.created_at) }}</small>
             </td>
             <td>@{{ model.number_of_people }}</td>
-            <td>@{{ model.first_name }}</td>
-            <td>@{{ model.last_name }}</td>
+            <td>
+                <item-list-edit-link
+                    :url="'/admin/events/' + model.event_id + '/registrations/' + model.id + '/edit'"
+                    :enabled="$can('update registrations')"
+                    :label="model.first_name"
+                ></item-list-edit-link>
+            </td>
+            <td>
+                <item-list-edit-link
+                    :url="'/admin/events/' + model.event_id + '/registrations/' + model.id + '/edit'"
+                    :enabled="$can('update registrations')"
+                    :label="model.last_name"
+                ></item-list-edit-link>
+            </td>
             <td>
                 <a :href="'mailto:' + model.email">@{{ model.email }}</a>
             </td>
