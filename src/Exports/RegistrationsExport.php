@@ -68,7 +68,7 @@ class RegistrationsExport implements FromCollection, ShouldAutoSize, WithHeading
         ];
     }
 
-    /** @return string[] */
+    /** @return array<int, string> */
     public function headings(): array
     {
         return [
